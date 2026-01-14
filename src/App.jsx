@@ -1,27 +1,25 @@
-import React from "react";
 import { ThemeProvider } from "./context/ThemeContext";
-import Navbar from "./components/Navbar";
-import HeroSection from "./components/Sections/HeroSection";
-import SkillsSection from "./components/Sections/SkillsSection";
-import ProjectsSection from "./components/Sections/ProjectsSection";
-import AboutSection from "./components/Sections/AboutSection";
-import ContactSection from "./components/Sections/ContactSection";
-import Footer from "./components/Sections/Footer";
-import HighlightsSection from "./components/Sections/HighlightsSection";
+import { Route, Routes } from "react-router-dom";
+import Login from "./pages/Login";
+import Portfolio from "./pages/Portfolio";
+import DashboardLayout from "./pages/layouts/DashboardLayout";
+import ProtectedRoute from "./components/ProtectedRoutes";
 
 const App = () => {
   return (
     <ThemeProvider>
-      <div className="">
-        <Navbar />
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <HighlightsSection />
-        <ContactSection />
-        <Footer />
-      </div>
+      <Routes>
+        <Route path="/" element={<Portfolio />} />
+        <Route path="/login" element={<Login />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
     </ThemeProvider>
   );
 };

@@ -4,9 +4,20 @@ import { FiGithub, FiLinkedin } from "react-icons/fi";
 import { useTheme } from "../../context/ThemeContext";
 import PROFILE_PIC from "../../assets/images/profile-img.jpg";
 import { containerVariants, itemVariants } from "../../utils/helper";
+import userHeroContent from "../../utils/useHeroContent";
 
 const HeroSection = () => {
   const { isDarkMode } = useTheme();
+  const { heroData, loading } = userHeroContent();
+
+  // ⚠ Early return if data not ready
+  if (loading || !heroData) return null;
+
+  const socials = [
+    { Icon: FiGithub, href: heroData.github },
+    { Icon: FiLinkedin, href: heroData.linkedin },
+    { Icon: Mail, href: heroData.email }, // hardcode email safely
+  ];
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
@@ -88,7 +99,7 @@ const HeroSection = () => {
                   isDarkMode ? "text-gray-500" : "text-gray-600"
                 }`}
               >
-                Full Stack Developer
+                {heroData.role}
               </motion.div>
 
               {/* Heading */}
@@ -97,14 +108,14 @@ const HeroSection = () => {
                 className="text-3xl sm:text-4xl md:text-5xl font-light mb-6 leading-tight"
               >
                 <span className={isDarkMode ? "text-white" : "text-gray-900"}>
-                  Building digital
+                  {heroData.headingLine1}
                 </span>
                 <span className="text-blue-500 font-medium ml-2">
-                  experiences
+                  {heroData.headingHighlight}
                 </span>
                 <br />
                 <span className={isDarkMode ? "text-white" : "text-gray-900"}>
-                  that matter
+                  {heroData.headingLine2}
                 </span>
               </motion.h1>
 
@@ -115,8 +126,7 @@ const HeroSection = () => {
                   isDarkMode ? "text-gray-400" : "text-gray-600"
                 }`}
               >
-                I craft beautiful, functional web applications with modern
-                technologies and thoughtful user experiences.
+                {heroData.description}{" "}
               </motion.p>
 
               {/* Buttons */}
@@ -152,22 +162,20 @@ const HeroSection = () => {
                 variants={itemVariants}
                 className="flex justify-center space-x-6"
               >
-                {[{ icon: FiGithub }, { icon: FiLinkedin }, { icon: Mail }].map(
-                  (social, index) => (
-                    <motion.a
-                      key={index}
-                      href="#"
-                      whileHover={{ y: -3, scale: 1.1 }}
-                      className={`p-3 rounded-full transition-colors ${
-                        isDarkMode
-                          ? "text-gray-400 hover:text-white hover:bg-gray-800"
-                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-200"
-                      }`}
-                    >
-                      <social.icon size={20} />
-                    </motion.a>
-                  )
-                )}
+                {socials.map((social, index) => (
+                  <motion.a
+                    key={index}
+                    href={social.href}
+                    whileHover={{ y: -3, scale: 1.1 }}
+                    className={`p-3 rounded-full transition-colors ${
+                      isDarkMode
+                        ? "text-gray-400 hover:text-white hover:bg-gray-800"
+                        : "text-gray-600 hover:text-gray-900 hover:bg-gray-200"
+                    }`}
+                  >
+                    <social.Icon size={20} />
+                  </motion.a>
+                ))}
               </motion.div>
             </motion.div>
           </div>
@@ -186,7 +194,7 @@ const HeroSection = () => {
                   isDarkMode ? "text-gray-500" : "text-gray-600"
                 }`}
               >
-                Full Stack Developer
+                {heroData.role}
               </motion.div>
 
               <motion.h1
@@ -194,13 +202,15 @@ const HeroSection = () => {
                 className="text-5xl xl:text-7xl font-light mb-8 leading-tight"
               >
                 <span className={isDarkMode ? "text-white" : "text-gray-900"}>
-                  Building digital
+                  {heroData.headingLine1}
                 </span>
                 <br />
-                <span className="text-blue-500 font-medium">experiences</span>
+                <span className="text-blue-500 font-medium">
+                  {heroData.headingHighlight}
+                </span>
                 <br />
                 <span className={isDarkMode ? "text-white" : "text-gray-900"}>
-                  that matter
+                  {heroData.headingLine2}
                 </span>
               </motion.h1>
 
@@ -210,8 +220,7 @@ const HeroSection = () => {
                   isDarkMode ? "text-gray-400" : "text-gray-600"
                 } mb-12 font-light leading-relaxed max-w-lg`}
               >
-                I craft beautiful, functional web applications with modern
-                technologies and thoughtful user experiences.
+                {heroData.description}{" "}
               </motion.p>
 
               {/* Buttons */}
@@ -243,22 +252,20 @@ const HeroSection = () => {
                 variants={itemVariants}
                 className="flex space-x-6 mb-12"
               >
-                {[{ icon: FiGithub }, { icon: FiLinkedin }, { icon: Mail }].map(
-                  (social, index) => (
-                    <motion.a
-                      key={index}
-                      href="#"
-                      whileHover={{ y: -3, scale: 1.1 }}
-                      className={`p-3 rounded-full transition-colors ${
-                        isDarkMode
-                          ? "text-gray-400 hover:text-white hover:bg-gray-800"
-                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-200"
-                      }`}
-                    >
-                      <social.icon size={20} />
-                    </motion.a>
-                  )
-                )}
+                {socials.map((social, index) => (
+                  <motion.a
+                    key={index}
+                    href={social.href}
+                    whileHover={{ y: -3, scale: 1.1 }}
+                    className={`p-3 rounded-full transition-colors ${
+                      isDarkMode
+                        ? "text-gray-400 hover:text-white hover:bg-gray-800"
+                        : "text-gray-600 hover:text-gray-900 hover:bg-gray-200"
+                    }`}
+                  >
+                    <social.Icon size={20} />
+                  </motion.a>
+                ))}
               </motion.div>
             </motion.div>
 
